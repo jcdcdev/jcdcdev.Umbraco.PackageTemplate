@@ -11,5 +11,7 @@ jobs:
         with:
           project-name: UmbracoPackageTemplate
           project-path: src/UmbracoPackageTemplate/UmbracoPackageTemplate.csproj
+#if (addClient)
           npm-working-dir: src/UmbracoPackageTemplate.Client
           npm-enabled: true
+#endif
