@@ -11,12 +11,27 @@
   "sourceName": "UmbracoPackageTemplate",
   "description": "An opinionated template for creating Umbraco packages hosted on Github.",
   "symbols": {
+    "clientNamePart": {
+      "type": "generated",
+      "description": "Client Project Name part - last segment of the package name",
+      "generator": "regex",
+      "parameters": {
+        "source": "name",
+        "steps": [
+          {
+            "regex": "^.*\\.",
+            "replacement": ""
+          }
+        ]
+      }
+    },
     "clientName": {
       "type": "generated",
       "description": "Client Project Name - Used for generating client project name",
-      "generator": "evaluate",
+      "generator": "casing",
       "parameters": {
-        "expression": "sourceName.Split('.').Last().ToLower()"
+        "source": "clientNamePart",
+        "toLower": true
       },
       "replaces": "TOKEN_CLIENT_NAME"
     },
@@ -24,8 +39,9 @@
       "type": "generated",
       "generator": "constant",
       "replaces": "TOKEN_UMBRACO_VERSION",
+      "fileRename": "TOKEN_UMBRACO_VERSION",
       "parameters": {
-        "value": "13"
+        "value": "18"
       }
     },
     "ghUsername": {
@@ -66,17 +82,69 @@
     },
     "authorUrl": {
       "type": "parameter",
-      "description": "Package Author URL - Used for umbraco-marketplace.json",
+      "description": "Package Author URL - Used for umbraco-marketplace.json (defaults to the GitHub profile for the supplied username)",
       "datatype": "string",
-      "replaces": "TOKEN_AUTHOR_URL",
-      "defaultValue": "https://github.com/TOKEN_GITHUB_USERNAME"
+      "defaultValue": ""
     },
     "authorImageUrl": {
       "type": "parameter",
-      "description": "Package Author Image URL - Used for umbraco-marketplace.json",
+      "description": "Package Author Image URL - Used for umbraco-marketplace.json (defaults to the GitHub avatar for the supplied username)",
       "datatype": "string",
-      "replaces": "TOKEN_AUTHOR_IMAGE_URL",
-      "defaultValue": "https://github.com/TOKEN_GITHUB_USERNAME.png"
+      "defaultValue": ""
+    },
+    "githubUrl": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          {
+            "type": "const",
+            "value": "https://github.com/"
+          },
+          {
+            "type": "ref",
+            "value": "ghUsername"
+          }
+        ]
+      }
+    },
+    "githubImageUrl": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          {
+            "type": "const",
+            "value": "https://github.com/"
+          },
+          {
+            "type": "ref",
+            "value": "ghUsername"
+          },
+          {
+            "type": "const",
+            "value": ".png"
+          }
+        ]
+      }
+    },
+    "authorUrlValue": {
+      "type": "generated",
+      "generator": "coalesce",
+      "parameters": {
+        "sourceVariableName": "authorUrl",
+        "fallbackVariableName": "githubUrl"
+      },
+      "replaces": "TOKEN_AUTHOR_URL"
+    },
+    "authorImageUrlValue": {
+      "type": "generated",
+      "generator": "coalesce",
+      "parameters": {
+        "sourceVariableName": "authorImageUrl",
+        "fallbackVariableName": "githubImageUrl"
+      },
+      "replaces": "TOKEN_AUTHOR_IMAGE_URL"
     },
     "packageType": {
       "type": "parameter",
@@ -136,8 +204,7 @@
       "type": "parameter",
       "description": "Includes a client project for the package (Lit.js & TypeScript) ",
       "datatype": "bool",
-      "defaultValue": "false",
-      "replaces": "TOKEN_ADD_CLIENT"
+      "defaultValue": "false"
     }
   },
   "tags": {
@@ -160,22 +227,54 @@
   "postActions": [
     {
       "actionId": "3A7C4B45-1F5D-4A30-959A-51B88E82B5D2",
-      "description": "Initialize git repository and create branch {{TOKEN_UMBRACO_VERSION}}",
+      "condition": "(OS != \"Windows_NT\")",
+      "description": "Initialize git repository and create version branches",
       "manualInstructions": [
         {
           "text": "Run 'git init' to initialize a git repository."
         },
         {
-          "text": "Run 'git checkout -b v{{TOKEN_UMBRACO_VERSION}}' to create and switch to branch v{{TOKEN_UMBRACO_VERSION}}."
+          "text": "Run 'git checkout -b vTOKEN_UMBRACO_VERSION' to create and switch to branch vTOKEN_UMBRACO_VERSION."
         },
         {
-          "text": "Run 'git checkout -b dev/v{{TOKEN_UMBRACO_VERSION}}' to create and switch to branch dev/v{{TOKEN_UMBRACO_VERSION}}."
+          "text": "Run 'git checkout -b dev/vTOKEN_UMBRACO_VERSION' to create and switch to branch dev/vTOKEN_UMBRACO_VERSION."
         }
+      ],
+      "applyFileRenamesToManualInstructions": true,
+      "applyFileRenamesToArgs": [
+        "args"
+      ],
+      "continueOnError": true,
+      "args": {
+        "executable": "sh",
+        "args": "-c \"git init && git checkout -b vTOKEN_UMBRACO_VERSION && git checkout -b dev/vTOKEN_UMBRACO_VERSION\"",
+        "redirectStandardOutput": false,
+        "redirectStandardError": false
+      }
+    },
+    {
+      "actionId": "3A7C4B45-1F5D-4A30-959A-51B88E82B5D2",
+      "condition": "(OS == \"Windows_NT\")",
+      "description": "Initialize git repository and create version branches",
+      "manualInstructions": [
+        {
+          "text": "Run 'git init' to initialize a git repository."
+        },
+        {
+          "text": "Run 'git checkout -b vTOKEN_UMBRACO_VERSION' to create and switch to branch vTOKEN_UMBRACO_VERSION."
+        },
+        {
+          "text": "Run 'git checkout -b dev/vTOKEN_UMBRACO_VERSION' to create and switch to branch dev/vTOKEN_UMBRACO_VERSION."
+        }
+      ],
+      "applyFileRenamesToManualInstructions": true,
+      "applyFileRenamesToArgs": [
+        "args"
       ],
       "continueOnError": true,
       "args": {
         "executable": "cmd",
-        "args": "/c git init && git checkout -b v{{TOKEN_UMBRACO_VERSION}} && git checkout -b dev/v{{TOKEN_UMBRACO_VERSION}}"
+        "args": "/c git init && git checkout -b vTOKEN_UMBRACO_VERSION && git checkout -b dev/vTOKEN_UMBRACO_VERSION"
       }
     }
   ]
