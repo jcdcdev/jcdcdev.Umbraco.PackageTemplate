@@ -11,12 +11,27 @@
   "sourceName": "UmbracoPackageTemplate",
   "description": "An opinionated template for creating Umbraco packages hosted on Github.",
   "symbols": {
+    "clientNamePart": {
+      "type": "generated",
+      "description": "Client Project Name part - last segment of the package name",
+      "generator": "regex",
+      "parameters": {
+        "source": "name",
+        "steps": [
+          {
+            "regex": "^.*\\.",
+            "replacement": ""
+          }
+        ]
+      }
+    },
     "clientName": {
       "type": "generated",
       "description": "Client Project Name - Used for generating client project name",
-      "generator": "evaluate",
+      "generator": "casing",
       "parameters": {
-        "expression": "sourceName.Split('.').Last().ToLower()"
+        "source": "clientNamePart",
+        "toLower": true
       },
       "replaces": "TOKEN_CLIENT_NAME"
     },
