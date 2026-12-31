@@ -10,16 +10,18 @@ updates:
     commit-message:
       prefix: "chore"
       include: "scope"
-    target-branch: "dev"
+    target-branch: "dev/vTOKEN_UMBRACO_VERSION"
+#if (addClient)
 
   - package-ecosystem: npm
     assignees:
       - "${{ github.repository_owner }}"
-    directory: "/"
+    directory: "src/UmbracoPackageTemplate.Client"
     schedule:
       interval: "daily"
       time: "04:00"
     commit-message:
       prefix: "chore"
       include: "scope"
-    target-branch: "dev"
+    target-branch: "dev/vTOKEN_UMBRACO_VERSION"
+#endif
