@@ -82,17 +82,69 @@
     },
     "authorUrl": {
       "type": "parameter",
-      "description": "Package Author URL - Used for umbraco-marketplace.json",
+      "description": "Package Author URL - Used for umbraco-marketplace.json (defaults to the GitHub profile for the supplied username)",
       "datatype": "string",
-      "replaces": "TOKEN_AUTHOR_URL",
-      "defaultValue": "https://github.com/TOKEN_GITHUB_USERNAME"
+      "defaultValue": ""
     },
     "authorImageUrl": {
       "type": "parameter",
-      "description": "Package Author Image URL - Used for umbraco-marketplace.json",
+      "description": "Package Author Image URL - Used for umbraco-marketplace.json (defaults to the GitHub avatar for the supplied username)",
       "datatype": "string",
-      "replaces": "TOKEN_AUTHOR_IMAGE_URL",
-      "defaultValue": "https://github.com/TOKEN_GITHUB_USERNAME.png"
+      "defaultValue": ""
+    },
+    "githubUrl": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          {
+            "type": "const",
+            "value": "https://github.com/"
+          },
+          {
+            "type": "ref",
+            "value": "ghUsername"
+          }
+        ]
+      }
+    },
+    "githubImageUrl": {
+      "type": "generated",
+      "generator": "join",
+      "parameters": {
+        "symbols": [
+          {
+            "type": "const",
+            "value": "https://github.com/"
+          },
+          {
+            "type": "ref",
+            "value": "ghUsername"
+          },
+          {
+            "type": "const",
+            "value": ".png"
+          }
+        ]
+      }
+    },
+    "authorUrlValue": {
+      "type": "generated",
+      "generator": "coalesce",
+      "parameters": {
+        "sourceVariableName": "authorUrl",
+        "fallbackVariableName": "githubUrl"
+      },
+      "replaces": "TOKEN_AUTHOR_URL"
+    },
+    "authorImageUrlValue": {
+      "type": "generated",
+      "generator": "coalesce",
+      "parameters": {
+        "sourceVariableName": "authorImageUrl",
+        "fallbackVariableName": "githubImageUrl"
+      },
+      "replaces": "TOKEN_AUTHOR_IMAGE_URL"
     },
     "packageType": {
       "type": "parameter",
