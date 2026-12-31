@@ -17,8 +17,10 @@ jobs:
         with:
           project-name: UmbracoPackageTemplate
           project-path: src/UmbracoPackageTemplate/UmbracoPackageTemplate.csproj
+#if (addClient)
           npm-working-dir: src/UmbracoPackageTemplate.Client
           npm-enabled: true
+#endif
       - name: Release
         uses: jcdcdev/jcdcdev.Umbraco.GitHub.Release@v17
         with:
