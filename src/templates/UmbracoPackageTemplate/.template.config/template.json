@@ -40,7 +40,7 @@
       "generator": "constant",
       "replaces": "TOKEN_UMBRACO_VERSION",
       "parameters": {
-        "value": "13"
+        "value": "17"
       }
     },
     "ghUsername": {
