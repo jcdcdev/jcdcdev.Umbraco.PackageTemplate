@@ -204,8 +204,7 @@
       "type": "parameter",
       "description": "Includes a client project for the package (Lit.js & TypeScript) ",
       "datatype": "bool",
-      "defaultValue": "false",
-      "replaces": "TOKEN_ADD_CLIENT"
+      "defaultValue": "false"
     }
   },
   "tags": {
