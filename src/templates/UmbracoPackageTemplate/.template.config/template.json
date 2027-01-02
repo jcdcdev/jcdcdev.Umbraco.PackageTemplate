@@ -41,7 +41,7 @@
       "replaces": "TOKEN_UMBRACO_VERSION",
       "fileRename": "TOKEN_UMBRACO_VERSION",
       "parameters": {
-        "value": "18"
+        "value": "19"
       }
     },
     "ghUsername": {
