@@ -11,19 +11,16 @@ The following table outlines the versions of the project that are currently supp
 |-----------------|-----------------|----------------------|-------------|
 | [17.x](https://github.com/jcdcdev/jcdcdev.Umbraco.PackageTemplate/tree/v17) | 17 | 2027-11-27 | 2028-11-27 |
 | [18.x](https://github.com/jcdcdev/jcdcdev.Umbraco.PackageTemplate/tree/v18) | 18 | 2027-03-25 | 2027-06-25 |
+| [19.x](https://github.com/jcdcdev/jcdcdev.Umbraco.PackageTemplate/tree/v19) | 19 | 2027-09-10 | 2027-12-10 |
 
 ## Unsupported Versions
 
 | Package Version | Umbraco Version | End of Life |
 |-----------------|-----------------|-------------|
-| [10.x](https://github.com/jcdcdev/jcdcdev.Umbraco.PackageTemplate/tree/v10) | 10 | 2025-06-16 |
-| [12.x](https://github.com/jcdcdev/jcdcdev.Umbraco.PackageTemplate/tree/v12) | 12 | 2024-06-29 |
 | [13.x](https://github.com/jcdcdev/jcdcdev.Umbraco.PackageTemplate/tree/v13) | 13 | 2026-12-14 |
 | [14.x](https://github.com/jcdcdev/jcdcdev.Umbraco.PackageTemplate/tree/v14) | 14 | 2025-05-30 |
 | [15.x](https://github.com/jcdcdev/jcdcdev.Umbraco.PackageTemplate/tree/v15) | 15 | 2025-11-14 |
 | [16.x](https://github.com/jcdcdev/jcdcdev.Umbraco.PackageTemplate/tree/v16) | 16 | 2026-06-12 |
-
-
 
 ## Future Support
 
