@@ -17,7 +17,7 @@ dotnet add package jcdcdev.Umbraco.PackageTemplate
 
 ## Configuration
 
-## Template Parameters
+### Template Parameters
 
 [Documentation](https://github.com/jcdcdev/jcdcdev.Umbraco.PackageTemplate?tab=readme-ov-file#template-parameters)
 
@@ -26,8 +26,6 @@ dotnet add package jcdcdev.Umbraco.PackageTemplate
 > [!NOTE]
 > This project takes security and support seriously.
 > Please visit the [Security](https://github.com/jcdcdev/jcdcdev.Umbraco.PackageTemplate?tab=security-ov-file) page for more information.
-
-
 
 ## Contributing
 
